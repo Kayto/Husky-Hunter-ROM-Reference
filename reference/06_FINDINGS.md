@@ -46,6 +46,10 @@ detail.
 - **MOD.** The keyword table includes MOD and the operator table has a slot for it, but the slot
   holds only the syntax-error routine, so `7 MOD 2` gives STX. The manual does not list MOD.
   ([Chapter 3](03_BASIC.md#from-a-typed-line-to-a-stored-line))
+- **DELETE does nothing.** DELETE is in the manual's list of reserved words, with no description.
+  It has a slot in the statement table, but the slot leads to a routine that returns at once, so
+  DELETE on its own is accepted and does nothing, and DELETE with anything after it gives STX.
+  ([Chapter 3](03_BASIC.md#from-a-typed-line-to-a-stored-line))
 
 ### The RS-232 port
 
@@ -82,6 +86,7 @@ marked with its own ID would be refused. ([Chapter 2](02_DEMOS.md#built-in-progr
 | System call 39 | "Initialise the clock" from the time and date buffer | Its table entry leads to the interactive CLCK screen (unresolved, see below) | [2](02_DEMOS.md#system-calls) |
 | Parity setting (TXPTY, RXPTY) | 0 none, 1 odd, 2 even in the memory map | 3 is 8-bit, the COMS choice that section 6.4.6 describes | [4](04_IO.md#settings) |
 | Bisync reply time-out | 3 seconds, in the message-sequence figures (section 6.7.5) | 4 to 5 seconds: the deadline is the clock's units-of-seconds digit plus 5 | [4](04_IO.md#settings) |
+| DATE$ example | `DATE$ = "15/12/86"`, with the format given as MM-DD-YYYY | The first field is the month (1 to 12) and the second the day, as the stated format says, so the example gives MAG | [4](04_IO.md#the-clock) |
 | Communication error 05 | No ENQ received in reply to a WACK (sections 6.7.9 and 6.9) | Raised only by the sending Hunter, after a WACK and ten ENQs without a reply; a receiving Hunter that has sent WACK waits for the ENQ without a time-out | [4](04_IO.md#settings) |
 | The DEMOS screen | The picture shows "DEMOS VER 2.2 9.A" with the date and time | The banner reads "** DEMOS 2.2 9G06h"; the picture is of an earlier build | [2](02_DEMOS.md#the-demos-screen) |
 
@@ -155,6 +160,10 @@ Much of what the manual says can be checked against the code, and most of it hol
   "Unanswered line bid" prompt, and the settings bytes at F853H-F85BH.
 - CRT does what the manual's BASIC statement says, and the DEMOS command of the same name runs the
   same code.
+- TRON and LTRON print each line number in square brackets, on the screen or the printer
+  ([chapter 3](03_BASIC.md#tracing)). HELP shows the text of the line it names, skipping the four
+  bytes before the text, and the HELP key is ignored in graphics mode
+  ([chapter 3](03_BASIC.md#help-text)).
 
 ## Readings corrected along the way
 

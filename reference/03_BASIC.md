@@ -32,7 +32,9 @@ token as aliases; `?` is the same token as PRINT.
 ROM routine that carries it out. A handful of keywords are reserved in the table but have no
 implementation in this ROM; using one gives a syntax error. MOD is an example: it is in the keyword
 table and has an operator slot, but the slot holds only the syntax-error routine, so `7 MOD 2`
-gives STX.
+gives STX. DELETE is a different case. It is in the manual's list of reserved words, with no entry
+of its own, and its table slot leads to a routine that returns at once. DELETE on its own is
+accepted and does nothing; anything after it, such as a line range, gives STX.
 
 ### How a program is stored
 
@@ -68,6 +70,14 @@ At the heart of the interpreter is a short loop, `BASIC_STMT_LOOP` (13ADH), run 
 Because the traps are checked between statements, an event can interrupt a program at any statement
 boundary but never part-way through one. The manual describes the same rule for ON KEY: "the
 interrupts are tested at the beginning of every Basic statement".
+
+### Tracing
+
+TRON, LTRON and TROFF work as the manual describes. When a new program line starts, the
+interpreter prints its number in square brackets followed by a space: on the screen after TRON, on
+the printer after LTRON. TROFF stops both. The setting is one byte, `RAM_TRACE_MODE` (F9CCH):
+0 for off, 1 for the screen, 2 for the printer. A second flag, set by GOSUB and cleared by GOTO and
+by the three trace statements, can also hold the trace back; what it is for has not been traced.
 
 ### The stacks
 
@@ -186,6 +196,21 @@ are checked by the statement loop between statements.
 
 The handlers are found with the ordinary line search, and the GOSUB-style traps leave a return
 record on the control stack so that RETURN goes back to the interrupted statement.
+
+## Help text
+
+HELP *n* makes a block of REM lines the text for the HELP key. The statement checks that line *n*
+exists (HLP error if it does not) and stores the line's address in the help vector at F784H
+(`RAM_HELP_VECTOR`, VECTOR in the manual). The manual says the HELP key does nothing until a HELP
+statement has run. The statement also writes the key's code, 86H, to FF64H, which is probably what
+turns the key on.
+
+Pressing HELP then runs `HELP_DISPLAY` (B324H). It clears the screen, skips the first four bytes
+of the line (the length, the line number and the REM token, as the manual says) and shows the text.
+The cursor down and up keys scroll, other keys beep, and HELP again restores the screen and cursor
+and goes back to whatever was running. The keyboard handler ignores the key in graphics mode, as
+the manual says, and also in the editor. CALL saves the help vector before it enters a
+machine-code routine and puts it back afterwards.
 
 ## Files
 

@@ -388,7 +388,7 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | 86H | `READ` | 1AB1H | `STMT_READ` |
 | 87H | `DATA` | 2838H | `STMT_DATA` |
 | 88H | `FOR` | 187DH | `STMT_FOR` |
-| 89H | `LPRINT` | 2774H | not yet named |
+| 89H | `LPRINT` | 2774H | `STMT_LPRINT` |
 | 8AH | `INPUT` | 1C58H | `STMT_INPUT` |
 | 8BH | `DIM` | 1A22H | `STMT_DIM` |
 | 8CH | `RESUME` | 89D8H | `STMT_RESUME` |
@@ -398,19 +398,19 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | 90H | `CLEAR` | 113EH | `EXPR_STK_RESET` |
 | 91H | `PUSH` | 1E1CH | `STMT_PUSH` |
 | 92H | `POKE` | 1E49H | `STMT_POKE` |
-| 93H | `LOCATE` | 9462H | not yet named |
+| 93H | `LOCATE` | 9462H | `STMT_LOCATE` |
 | 94H | `ERROR` | 89AEH | `STMT_ERROR` |
 | 95H | `PRINT, ?` | 277BH | `STMT_PRINT` |
 | 96H | `INCHR` | 1C78H | `INCHR_WORKER` |
 | 97H | `OPCHR` | 36BFH | `PRINT_CHR_LOOP` |
 | 98H | `LINPUT` | 1C51H | `LINPUT_STMT_HDL` |
 | 99H | `LINCHR` | 1C65H | `STMT_LINCHR` |
-| 9AH | `LOPCHR` | 36B1H | not yet named |
-| 9BH | `HELP` | 1252H | not yet named |
+| 9AH | `LOPCHR` | 36B1H | `STMT_LOPCHR` |
+| 9BH | `HELP` | 1252H | `STMT_HELP` |
 | 9CH | `POWER` | 8A77H | `STMT_POWER` |
 | 9DH | `WINCHR` | 3943H | `STMT_WINCHR` |
 | 9EH | `BEEP` | 8394H | `SYS_BEEP` |
-| 9FH | `ON` | 127EH | not yet named |
+| 9FH | `ON` | 127EH | `STMT_ON` |
 | A6H | `RUN` | 137BH | `STMT_RUN` |
 | A7H | `LLIST` | 126CH | `STMT_LLIST` |
 | A8H | `CONT` | 1167H | `STMT_CONT` |
@@ -419,15 +419,15 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | ABH | `LIST` | 11CCH | `STMT_LIST` |
 | ACH | `LLOAD` | A525H | `STMT_LLOAD` |
 | AEH | `CRT` | 115CH | `CRT_CONSOLE_SET` |
-| FE 80H | `LINE` | 8EADH | not yet named |
+| FE 80H | `LINE` | 8EADH | `STMT_LINE` |
 | FE 81H | `CUR` | 94CAH | `CUR_STMT_HDL` |
-| FE 82H | `KILL` | 455CH | not yet named |
+| FE 82H | `KILL` | 455CH | `STMT_KILL` |
 | FE 83H | `CLS` | 8C95H | `SCREEN_CLEAR` |
 | FE 84H | `CHAR` | 9412H | `CHAR_STMT_HDL` |
 | FE 85H | `SCREEN` | 86D9H | `SCREEN_STMT_HDL` |
-| FE 86H | `PSET` | 8D11H | not yet named |
+| FE 86H | `PSET` | 8D11H | `STMT_PSET` |
 | FE 87H | `CIRCLE` | 8D8AH | `CIRCLE_STMT_HDL` |
-| FE 88H | `PRESET` | 8D41H | not yet named |
+| FE 88H | `PRESET` | 8D41H | `STMT_PRESET` |
 | FE 89H | `SOUND` | 83CAH | `SOUND_STMT_HDL` |
 | FE 8AH | `SWAP` | 8709H | `SWAP_STMT_HDL` |
 | FE 8BH | `COM` | 8182H | `STMT_COM` |
@@ -437,24 +437,24 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | FE 8FH | `'` | 283BH | `SCAN_TO_CR` |
 | FE 90H | `ELSE` | 7FF6H | `ELSE_STMT_HDL` |
 | FE 91H | `KEY` | 7DE1H | `KEY_STMT_HDL` |
-| FE 92H | `DELETE` | EADEH | not yet named |
-| FE 93H | `TRON` | 1B40H | not yet named |
-| FE 94H | `TROFF` | 1B4EH | not yet named |
+| FE 92H | `DELETE` | EADEH | `OVL_DELETE_RET` |
+| FE 93H | `TRON` | 1B40H | `STMT_TRON` |
+| FE 94H | `TROFF` | 1B4EH | `STMT_TROFF` |
 | FE 95H | `OPEN` | 42B8H | `STMT_OPEN` |
-| FE 96H | `LTRON` | 1B4AH | not yet named |
-| FE 97H | `FILES` | A670H | not yet named |
-| FE 98H | `DEFSEG` | 4272H | not yet named |
-| FE 99H | `OUT` | 1E66H | not yet named |
-| FE 9AH | `CLOSE` | 44F4H | not yet named |
-| FE 9BH | `WRITE` | 44A2H | not yet named |
+| FE 96H | `LTRON` | 1B4AH | `STMT_LTRON` |
+| FE 97H | `FILES` | A670H | `STMT_FILES` |
+| FE 98H | `DEFSEG` | 4272H | `STMT_DEFSEG` |
+| FE 99H | `OUT` | 1E66H | `STMT_OUT` |
+| FE 9AH | `CLOSE` | 44F4H | `STMT_CLOSE` |
+| FE 9BH | `WRITE` | 44A2H | `STMT_WRITE` |
 | FE 9CH | `WINPUT` | 3951H | `STMT_WINPUT` |
 | FE 9DH | `MAXFILES` | 4292H | `STMT_MAXFILES` |
-| FE 9EH | `INKEY` | 397BH | not yet named |
-| FE 9FH | `NAME` | 457BH | not yet named |
-| FE A0H | `WAND` | 2831H | not yet named |
-| FE A6H | `SAVE` | A549H | not yet named |
-| FE A7H | `LOAD` | A615H | not yet named |
-| FE A8H | `EDIT` | 1186H | not yet named |
+| FE 9EH | `INKEY` | 397BH | `STMT_INKEY` |
+| FE 9FH | `NAME` | 457BH | `STMT_NAME` |
+| FE A0H | `WAND` | 2831H | `STMT_WAND` |
+| FE A6H | `SAVE` | A549H | `STMT_SAVE` |
+| FE A7H | `LOAD` | A615H | `STMT_LOAD` |
+| FE A8H | `EDIT` | 1186H | `STMT_EDIT` |
 
 ### Functions
 
@@ -466,8 +466,8 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | B6H | `INT` | 27ECH | `INT_FN_HDL` |
 | B7H | `ASC` | 38E3H | `ASC_FN_HDL` |
 | B8H | `LOC` | 4618H | `LOC_FN_HDL` |
-| BCH | `ARG` | 2AEBH | not yet named |
-| BDH | `CALL` | 2AF9H | not yet named |
+| BCH | `ARG` | 2AEBH | `ARG_FN_HDL` |
+| BDH | `CALL` | 2AF9H | `CALL_FN_HDL` |
 | BEH | `RND` | 2A28H | `RND_FN_HDL` |
 | C0H | `SRCH` | 4234H | `SRCH_FN_HDL` |
 | C1H | `VARPTR` | 284CH | `VARPTR_FN_HDL` |
@@ -475,12 +475,12 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | C3H | `SIN` | 296EH | `SIN_FN_HDL` |
 | C4H | `ATN` | 3F94H | `ATN_FN_HDL` |
 | C7H | `TAN` | 29BAH | `TAN_FN_HDL` |
-| C8H | `DAY$` | 85E7H | not yet named |
-| C9H | `TIME$` | 85C6H | not yet named |
-| CAH | `DATE$` | 8595H | not yet named |
-| CBH | `SPACE$(` | 8670H | not yet named |
+| C8H | `DAY$` | 85E7H | `DAY_GET_FN_HDL` |
+| C9H | `TIME$` | 85C6H | `TIME_GET_FN_HDL` |
+| CAH | `DATE$` | 8595H | `DATE_GET_FN_HDL` |
+| CBH | `SPACE$(` | 8670H | `SPACE_FN_HDL` |
 | CCH | `STRING$(` | 869CH | `EVAL_ARG_COMMA` |
-| CDH | `INKEY$` | 8638H | not yet named |
+| CDH | `INKEY$` | 8638H | `INKEY_FN_HDL` |
 | CEH | `LEFT$(` | 16A2H | `LEFT_FN_HDL` |
 | CFH | `RIGHT$(` | 16B5H | `RIGHT_FN_HDL` |
 | D0H | `MID$(` | 16BEH | `MID_FN_HDL` |
@@ -491,16 +491,16 @@ Read directly from the ROM. The keyword table `EPROM1_TOKEN_TBL` has two section
 | DDH | `EXP` | 3C25H | `EXP_FN_HDL` |
 | DEH | `LN` | 3DC9H | `LN_FN_HDL` |
 | DFH | `LOG` | 3DC1H | `LOG_FN_HDL` |
-| FE B0H | `INSTR` | 88D6H | not yet named |
+| FE B0H | `INSTR` | 88D6H | `INSTR_FN_HDL` |
 | FE B1H | `ERR` | 89C8H | `ERR_FN_HDL` |
 | FE B2H | `ERL` | 89D0H | `ERL_FN_HDL` |
 | FE B6H | `FIX` | 2BC7H | `FLOAT_NORMALISE` |
 | FE C8H | `COS` | 29AFH | `COS_FN_HDL` |
-| FE C9H | `POP` | 2B60H | not yet named |
-| FE CAH | `PEEK` | 2B91H | not yet named |
-| FE CBH | `INP` | 2BBFH | not yet named |
-| FE CCH | `ABS` | 294FH | not yet named |
-| FE CDH | `FRE` | 36A8H | not yet named |
+| FE C9H | `POP` | 2B60H | `POP_FN_HDL` |
+| FE CAH | `PEEK` | 2B91H | `PEEK_FN_HDL` |
+| FE CBH | `INP` | 2BBFH | `INP_FN_HDL` |
+| FE CCH | `ABS` | 294FH | `ABS_FN_HDL` |
+| FE CDH | `FRE` | 36A8H | `FRE_FN_HDL` |
 
 Keywords whose dispatch slot holds `ERR_STX` (using them in that position gives `STX Error`). Most are parsed directly by the statement or expression code that uses them (for example `USING` by PRINT, `JSR$` by the expression evaluator); the rest are reserved words with no implementation in this ROM: `@`, `APPEND`, `BREAK`, `COMMS`, `JSR$(`, `OFF`, `OUTPUT`, `USING`.
 

@@ -13,7 +13,7 @@ Most of the ROM's bytes lie in routines or tables whose purpose has been worked 
 | Area | How much is understood |
 |------|------------------------|
 | DEMOS commands | All, including the four missing from the manual's list |
-| BASIC statements and functions | About two-thirds have their handlers located and named |
+| BASIC statements and functions | All have their handlers located and named |
 | BASIC error codes | All, including two the manual does not list |
 
 ## By EPROM
